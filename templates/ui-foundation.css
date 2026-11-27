@@ -1,0 +1,73 @@
+/* ============================================================
+   UI Engineering Foundation — Tactile Motion & Mobile PWA Guard
+   Style-agnostic starter CSS: works with Minimalist, Editorial,
+   Swiss Grid, Glassmorphism, or Neo-Brutalist design systems.
+   ============================================================ */
+
+:root {
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --dur-press: 120ms;
+  --dur-ui: 180ms;
+  --touch-target-mobile: 44px;
+}
+
+/* Tactile button base: crisp press feedback without sticky hover on touch */
+.ui-tactile-btn {
+  -webkit-tap-highlight-color: transparent;
+  min-height: var(--touch-target-mobile);
+  transition:
+    transform var(--dur-press) var(--ease-out),
+    box-shadow var(--dur-press) var(--ease-out),
+    background-color var(--dur-ui) ease;
+}
+
+@media (min-width: 640px) {
+  .ui-tactile-btn {
+    min-height: 36px;
+  }
+}
+
+.ui-tactile-btn:active:not(:disabled) {
+  transform: translateY(2px) scale(0.985);
+}
+
+/* Isolate hover lift strictly to fine-pointer desktop devices */
+@media (hover: hover) and (pointer: fine) {
+  .ui-tactile-btn:hover:not(:disabled) {
+    transform: translateY(-1px);
+  }
+}
+
+/* Prevent iOS Safari auto-zoom on form inputs (font-size >= 16px on mobile) */
+.ui-input {
+  font-size: 16px;
+}
+
+@media (min-width: 640px) {
+  .ui-input {
+    font-size: 0.875rem;
+  }
+}
+
+/* Prevent scroll-chaining inside modals and scrollable drawers */
+.ui-modal-scroll {
+  overscroll-behavior: contain;
+}
+
+/* Accessible high-contrast keyboard focus ring */
+:where(button, a, input, textarea, select):focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 2px;
+}
+
+/* Respect user OS reduced-motion preference globally */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
