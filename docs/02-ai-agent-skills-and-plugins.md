@@ -57,3 +57,11 @@ Daftar plugin dan skill AI yang dapat digunakan oleh *coding agent* untuk meranc
 | `better-accessibility` | Agent Skill | Mengaudit navigasi keyboard, *focus trap* modal, ARIA attributes, label form, dan kepatuhan zoom/motion terhadap **WCAG 2.2**. |
 | `chrome-devtools-plugin` (`a11y-debugging`, `debug-optimize-lcp`) | [github.com/ChromeDevTools/chrome-devtools-mcp](https://github.com/ChromeDevTools/chrome-devtools-mcp) | Debugging aksesibilitas (kontras, ARIA, tap target) serta optimasi *Largest Contentful Paint (LCP)* dan *Core Web Vitals* via Chrome DevTools MCP. |
 | `webapp-testing` | Agent Skill (Playwright) | Menjalankan skrip E2E headless browser untuk menguji alur auth, menangkap *console error*, mengambil screenshot visual, dan mengukur overflow serta ukuran elemen di viewport mobile. |
+
+---
+
+## 6. React, Next.js & Deployment Optimization
+
+| Skill Pack | Sumber | Fungsi & Kapan Digunakan |
+| --- | --- | --- |
+| `vercel-labs/agent-skills` (`react-best-practices`, `composition-patterns`, `web-design-guidelines`, `react-view-transitions`, `vercel-optimize`, `deploy-to-vercel`, dll.) | [github.com/vercel-labs/agent-skills](https://github.com/vercel-labs/agent-skills) | Koleksi skill resmi Vercel untuk optimasi performa Next.js App Router (Server/Client split, bundle size, waterfall elimination), pola komposisi React yang skalabel, audit web design guidelines, dan optimasi deployment Vercel. |
